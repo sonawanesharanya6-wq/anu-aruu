@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aruu ❤️ — From Anu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh; overflow-x:hidden; font-family:Georgia,serif;
+  background:radial-gradient(circle at top,#5b183e 0,#250d27 45%,#100817 100%);
+  color:#fff; text-align:center;
+}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+.page{position:relative;z-index:2;min-height:100vh;padding:35px 18px 60px;display:flex;align-items:center;justify-content:center}
+.card{
+  width:min(680px,94vw); padding:38px 25px 42px; border:1px solid rgba(255,255,255,.25);
+  border-radius:30px; background:rgba(255,255,255,.08); backdrop-filter:blur(12px);
+  box-shadow:0 20px 70px rgba(0,0,0,.4);
+}
+.badge{font-family:Arial,sans-serif;letter-spacing:3px;font-size:12px;color:#ffd9eb;text-transform:uppercase}
+h1{font-size:clamp(42px,12vw,78px);margin:14px 0 5px;text-shadow:0 0 25px #ff7bb8}
+.subtitle{font-size:20px;color:#ffdce9;margin-bottom:24px}
+#countdown{font-family:Arial,sans-serif;font-size:clamp(18px,5vw,30px);font-weight:bold;margin:15px 0 25px;color:#ffe5f1}
+button{
+  border:0;border-radius:999px;padding:15px 25px;font-size:16px;font-weight:bold;
+  color:#55102f;background:linear-gradient(135deg,#fff,#ffc4dd);cursor:pointer;
+  box-shadow:0 8px 25px rgba(255,130,180,.3);transition:.25s;
+}
+button:hover{transform:scale(1.05)}
+.message{display:none;margin-top:30px;animation:fade .8s ease}
+.message.show{display:block}
+.message h2{font-size:31px;margin-bottom:18px;color:#ffd0e3}
+.message p{font-size:18px;line-height:1.8;color:#fff0f6}
+.signature{margin-top:25px;font-size:23px;color:#ffc1da}
+.names{font-family:Arial,sans-serif;margin-top:20px;color:#ffd8e8;font-size:14px;letter-spacing:1px}
+.divider{margin:25px auto;width:90px;height:2px;background:#ff9fc7}
+.heart{position:fixed;z-index:3;bottom:-30px;font-size:22px;animation:float 6s linear forwards;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.small{font-family:Arial,sans-serif;font-size:12px;color:#e8c6d5;margin-top:28px}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="page">
+  <main class="card">
+    <div class="badge">A little New Year surprise</div>
+    <h1>Happy New Year ❤️</h1>
+    <div class="subtitle">For my Aruu, from your Anu ✨</div>
+    <div id="countdown">Counting down to our new year...</div>
+    <button id="openBtn">Open My Heart ❤️</button>
+
+    <section class="message" id="message">
+      <div class="divider"></div>
+      <h2>To my favourite person, Aruu 🥹❤️</h2>
+      <p>
+        Happy New Year, my love! ✨<br><br>
+        I’m so grateful to have you in my life. You make my days happier,
+        my heart warmer, and even the little moments feel special. ❤️<br><br>
+        I hope this new year brings you lots of happiness, success, peace,
+        and everything your heart wishes for. I want to make more beautiful
+        memories with you, laugh with you, support you, and stay by your side. 🫶🏻<br><br>
+        Thank you for being you. Here’s to another year of <b>us</b> —
+        more love, more smiles, more silly moments, and more beautiful memories. 🎀✨
+      </p>
+      <div class="signature">With all my love,<br>your Anu ❤️</div>
+      <div class="names">Sharanya ♡ Arav &nbsp; | &nbsp; Anu ♡ Aruu</div>
+    </section>
+    <div class="small">Made with love, just for you. 💕</div>
+  </main>
+</div>
+
+<script>
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let W,H; function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight} resize(); addEventListener('resize',resize);
+let particles=[];
+function burst(x,y){
+  for(let i=0;i<55;i++){
+    const a=Math.random()*Math.PI*2,s=Math.random()*4+1;
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:80+Math.random()*30});
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/100;ctx.fillStyle='#ffd1e4';ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()});
+  ctx.globalAlpha=1; requestAnimationFrame(animate);
+}
+animate();
+setInterval(()=>burst(Math.random()*W,W>500?Math.random()*H*.55:Math.random()*H*.4),1800);
+
+function hearts(){
+  const h=document.createElement('div'); h.className='heart'; h.textContent=['❤️','💗','💕','💖','✨'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'vw'; h.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(h); setTimeout(()=>h.remove(),8000);
+}
+setInterval(hearts,500);
+
+const target=new Date(new Date().getFullYear()+1,0,1,0,0,0);
+function tick(){
+  let d=target-new Date();
+  if(d<0){document.getElementById('countdown').textContent='✨ Happy New Year, my love! ✨';return}
+  let h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+  document.getElementById('countdown').textContent=`${h}h ${m}m ${s}s until the New Year ✨`;
+}
+tick();setInterval(tick,1000);
+
+document.getElementById('openBtn').onclick=()=>{
+  document.getElementById('message').classList.add('show');
+  document.getElementById('openBtn').textContent='My heart is yours ❤️';
+  for(let i=0;i<3;i++)setTimeout(()=>burst(W/2,Math.min(H*.35,350)),i*350);
+  document.getElementById('message').scrollIntoView({behavior:'smooth',block:'center'});
+};
+</script>
+</body>
+</html>
